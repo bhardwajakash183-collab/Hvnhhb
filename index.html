@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise for NINI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Parisienne&display=swap');
+
+body {
+  margin:0;
+  font-family:'Arial', sans-serif;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background: linear-gradient(to bottom, #ffe6ee, #fff);
+  overflow:hidden;
+  text-align:center;
+}
+
+.border-box {
+  border: 4px dashed #ff4d6d;
+  border-radius: 20px;
+  padding:30px;
+  background: #fff0f5;
+  position:relative;
+  box-shadow: 0px 0px 20px #ffcccc;
+}
+
+h1 {
+  font-family:'Pacifico', cursive;
+  font-size:2.5em;
+  color:#c2185b;
+}
+
+h2 {
+  font-size:1.3em;
+  margin-top:10px;
+  color:#ff3366;
+  min-height:40px;
+}
+
+button {
+  padding:15px 35px;
+  margin:15px;
+  font-size:1.2em;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  background:#ff4d6d;
+  color:white;
+  position:relative;
+}
+
+#noBtn { position:absolute; }
+
+.heart {
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity:1; }
+  100% { transform: translateY(-100vh); opacity:0; }
+}
+
+#finalContainer {
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+#finalContainer h1 {
+  color:red;
+  font-size:3em;
+  font-weight:bold;
+}
+
+#finalContainer p {
+  font-size:1.3em;
+  margin-top:15px;
+  color:#c2185b;
+  max-width:80%;
+  line-height:1.5em;
+}
+#kissGif {
+  width:250px;
+  border-radius:15px;
+  margin-top:20px;
+  box-shadow: 0px 0px 15px #ff99aa;
+}
+</style>
+</head>
+<body>
+
+<div class="border-box" id="mainBox">
+  <h1>🌹❤️ NINI ❤️🌹</h1>
+  <h2 id="subText">Will you be my Valentine? 💖</h2>
+  <h2 id="typingText"></h2>
+  <div>
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 😢</button>
+  </div>
+</div>
+
+<div id="finalContainer">
+  <h1>I KNEW IT! ❤️</h1>
+  <img src="https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif" id="kissGif" alt="Kissing GIF">
+  <p>
+    I love you, my baby booby. 🥰  
+    I am so grateful to have you in my life.  
+    Every moment with you feels magical.  
+    I promise to love you more and more each day. 💖  
+    You are my sunshine, my happiness, my everything.  
+    Forever yours. ❤️
+  </p>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const typingText = document.getElementById('typingText');
+const mainBox = document.getElementById('mainBox');
+const finalContainer = document.getElementById('finalContainer');
+
+const message = "Please… please… please… 💖";
+let index = 0;
+
+// No button runs away
+noBtn.addEventListener('mouseover', ()=>{
+  const x = Math.random()*70;
+  const y = Math.random()*70;
+  noBtn.style.left = x+'vw';
+  noBtn.style.top = y+'vh';
+});
+
+// Typing effect under Yes
+yesBtn.addEventListener('mouseover', ()=>{
+  if(index<message.length){
+    typingText.innerHTML += message.charAt(index);
+    index++;
+  }
+});
+
+// Yes click → final screen
+yesBtn.addEventListener('click', ()=>{
+  mainBox.style.display='none';
+  finalContainer.style.display='flex';
+  startHearts();
+});
+
+// Floating hearts
+function startHearts(){
+  setInterval(()=>{
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.innerText='❤️';
+    heart.style.left=Math.random()*100+'vw';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },300);
+}
+</script>
+
+</body>
+</html>
